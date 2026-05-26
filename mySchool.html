@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rajasthan Public School</title>
+  <meta name="description" content="Rajasthan Public School – Nurturing Excellence, Building Futures. Admissions open for 2026-27.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --saffron: #E8612A;
+      --gold: #C89B3C;
+      --cream: #FDF6EC;
+      --deep: #1A0F00;
+      --sand: #E8D5B0;
+      --green: #2D5016;
+      --text: #3A2500;
+      --muted: #8A7055;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(253,246,236,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .logo-emblem {
+      width: 44px; height: 44px;
+      background: var(--saffron);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: #fff; letter-spacing: -1px;
+    }
+    .nav-logo span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--deep); line-height: 1.2;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .875rem; font-weight: 500;
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--saffron); }
+    .nav-cta {
+      background: var(--saffron); color: #fff;
+      padding: .55rem 1.4rem;
+      border-radius: 100px;
+      font-size: .85rem; font-weight: 500;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: #c54d1a; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 6rem 3rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(200,155,60,.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,97,42,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-text { position: relative; z-index: 1; animation: fadeUp .9s ease both; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--sand); border-radius: 100px;
+      padding: .35rem 1rem; font-size: .8rem;
+      font-weight: 500; color: var(--saffron);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before { content: '●'; font-size: .5rem; }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: normal; color: var(--saffron); }
+    .hero-desc {
+      font-size: 1rem; color: var(--muted);
+      line-height: 1.7; max-width: 440px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--saffron); color: #fff;
+      padding: .8rem 2rem; border-radius: 100px;
+      font-size: .9rem; font-weight: 500;
+      text-decoration: none;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(232,97,42,.35);
+    }
+    .btn-primary:hover { background: #c54d1a; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,97,42,.4); }
+    .btn-outline {
+      border: 1.5px solid var(--sand);
+      color: var(--text); padding: .8rem 2rem;
+      border-radius: 100px; font-size: .9rem; font-weight: 500;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--saffron); background: rgba(232,97,42,.05); }
+
+    .hero-visual {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+      padding-left: 3rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+    .card-block {
+      background: #fff;
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--sand);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card-block:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.07); }
+    .card-block.tall { grid-row: span 2; }
+    .card-block.accent { background: var(--deep); color: #fff; border-color: var(--deep); }
+    .card-icon { font-size: 2rem; margin-bottom: .75rem; }
+    .card-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600;
+      margin-bottom: .4rem;
+    }
+    .card-block p { font-size: .82rem; line-height: 1.5; opacity: .7; }
+    .stat-big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 700;
+      color: var(--saffron); line-height: 1;
+      margin-bottom: .25rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 3rem; }
+    .section-label {
+      font-size: .75rem; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--saffron); margin-bottom: .75rem;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; color: var(--deep);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: .95rem;
+      line-height: 1.7; max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: #fff;
+      border: 1px solid var(--sand);
+      border-radius: 1.2rem;
+      padding: 2rem 1.5rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.07); }
+    .feature-icon {
+      width: 48px; height: 48px;
+      background: var(--cream);
+      border-radius: .75rem;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--sand);
+    }
+    .feature-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      margin-bottom: .5rem; color: var(--deep);
+    }
+    .feature-card p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--deep);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center; padding: 3rem;
+    }
+    .stat-item { padding: 1rem; border-right: 1px solid rgba(255,255,255,.1); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label { font-size: .8rem; color: rgba(255,255,255,.55); margin-top: .4rem; letter-spacing: .05em; }
+
+    /* ── ADMISSION ── */
+    .admission-section {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      background: var(--sand);
+      border-radius: 2rem;
+      margin: 0 2rem;
+      padding: 4rem;
+    }
+    .steps { display: flex; flex-direction: column; gap: 1.5rem; }
+    .step { display: flex; gap: 1rem; align-items: flex-start; }
+    .step-num {
+      width: 36px; height: 36px; min-width: 36px;
+      background: var(--saffron); color: #fff;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: .85rem; font-weight: 600;
+    }
+    .step h4 { font-size: .95rem; font-weight: 500; margin-bottom: .2rem; color: var(--deep); }
+    .step p { font-size: .82rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon {
+      width: 42px; height: 42px; min-width: 42px;
+      background: var(--cream); border: 1px solid var(--sand);
+      border-radius: .75rem; display: grid; place-items: center;
+      font-size: 1.1rem;
+    }
+    .contact-item h4 { font-size: .85rem; color: var(--muted); margin-bottom: .2rem; }
+    .contact-item p { font-size: .95rem; font-weight: 500; color: var(--deep); }
+
+    .contact-form { background: #fff; border: 1px solid var(--sand); border-radius: 1.2rem; padding: 2rem; }
+    .form-row { margin-bottom: 1.25rem; }
+    .form-row label { display: block; font-size: .8rem; font-weight: 500; margin-bottom: .4rem; color: var(--muted); letter-spacing: .04em; }
+    .form-row input, .form-row textarea, .form-row select {
+      width: 100%; padding: .7rem 1rem;
+      border: 1.5px solid var(--sand);
+      border-radius: .75rem; background: var(--cream);
+      font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--text);
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--saffron); }
+    .form-row textarea { resize: vertical; min-height: 90px; }
+    .form-submit {
+      width: 100%; padding: .85rem;
+      background: var(--saffron); color: #fff;
+      border: none; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; font-weight: 500; cursor: pointer;
+      transition: background .2s;
+    }
+    .form-submit:hover { background: #c54d1a; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep); color: rgba(255,255,255,.6);
+      padding: 3rem; text-align: center;
+      font-size: .85rem;
+    }
+    footer strong { color: #fff; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .footer-links a { color: rgba(255,255,255,.5); text-decoration: none; font-size: .8rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+      .hero-visual { display: none; }
+      section { padding: 3.5rem 1.5rem; }
+      .stats-band { grid-template-columns: 1fr 1fr; }
+      .stat-item:nth-child(2) { border-right: none; }
+      .admission-section { grid-template-columns: 1fr; margin: 0; padding: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-emblem">R</div>
+      <span>Rajasthan<br>Public School</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Academics</a></li>
+      <li><a href="#admission">Admission</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#admission" class="nav-cta">Apply Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <div class="hero-badge">Admissions Open 2025–26</div>
+      <h1>Nurturing <em>Excellence,</em><br>Building Futures</h1>
+      <p class="hero-desc">
+        At Rajasthan Public School, we blend the richness of our heritage with modern education to create confident, compassionate, and curious learners.
+      </p>
+      <div class="hero-actions">
+        <a href="#admission" class="btn-primary">Apply for Admission</a>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="card-block tall accent">
+        <div class="card-icon">🎓</div>
+        <h3>Est. Since Excellence</h3>
+        <p>Decades of shaping young minds in Rajasthan</p>
+        <div class="stat-big" style="margin-top:auto;padding-top:2rem">25+</div>
+        <p style="opacity:.5;font-size:.75rem">Years of Legacy</p>
+      </div>
+      <div class="card-block">
+        <div class="card-icon">📚</div>
+        <h3>CBSE Curriculum</h3>
+        <p>Classes I – X with strong board results</p>
+      </div>
+      <div class="card-block">
+        <div class="card-icon">🏅</div>
+        <h3>98% Pass Rate</h3>
+        <p>Consistent board exam performance</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stat-item">
+      <div class="stat-num">1200+</div>
+      <div class="stat-label">Students Enrolled</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">11+</div>
+      <div class="stat-label">Qualified Teachers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Board Pass Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">25+</div>
+      <div class="stat-label">Years of Excellence</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Who We Are</p>
+    <h2>A School Rooted in<br>Values & Vision</h2>
+    <p class="section-sub">
+      Rajasthan Public School is committed to holistic education — academic rigour, co-curricular growth, and character building — preparing students for a rapidly changing world while staying grounded in Indian culture and values.
+    </p>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="padding-top:0">
+    <p class="section-label">What We Offer</p>
+    <h2>A Complete Learning<br>Environment</h2>
+    <p class="section-sub">Every facility and programme is designed to bring out the best in every child.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3>Science Labs</h3>
+        <p>Fully equipped Physics, Chemistry, and Biology labs for hands-on learning.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h3>Computer Lab</h3>
+        <p>Modern computer lab with internet access and coding curriculum.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Library</h3>
+        <p>A well-stocked library with 10,000+ books, journals, and digital resources.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚽</div>
+        <h3>Sports Facilities</h3>
+        <p>Cricket ground, football field, and indoor sports for all-round development.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Arts & Culture</h3>
+        <p>Music, dance, art, and drama programmes celebrating India's rich traditions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚌</div>
+        <h3>Safe Transport</h3>
+        <p>GPS-tracked school buses covering all major areas of the city safely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION -->
+  <section id="admission" style="padding: 2rem 1.5rem">
+    <div class="admission-section">
+      <div>
+        <p class="section-label">Admissions 2025–26</p>
+        <h2>Join the RPS<br>Family Today</h2>
+        <p class="section-sub">Enroll your child in an environment that nurtures talent, discipline, and creativity. Seats are limited — apply early.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h4>Fill the Enquiry Form</h4>
+            <p>Share basic details about your child and the class you're applying for.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h4>Visit the School</h4>
+            <p>Schedule a campus tour and meet our academic coordinators.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h4>Submit Documents</h4>
+            <p>Birth certificate, previous school report card, and Aadhaar card.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h4>Confirm Admission</h4>
+            <p>Pay the admission fee and receive your welcome kit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2>We'd Love to Hear<br>From You</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Near [Your Area], Jaipur, Rajasthan – 302001</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 98XXX XXXXX</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>info@rajasthanpublicschool.edu.in</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕘</div>
+          <div>
+            <h4>School Hours</h4>
+            <p>Mon – Sat: 8:00 AM – 2:30 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <label>Parent / Guardian Name</label>
+          <input type="text" placeholder="Enter your name" />
+        </div>
+        <div class="form-row">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" />
+        </div>
+        <div class="form-row">
+          <label>Class Applying For</label>
+          <select>
+            <option>Select Class</option>
+            <option>Class I</option><option>Class II</option><option>Class III</option>
+            <option>Class IV</option><option>Class V</option><option>Class VI</option>
+            <option>Class VII</option><option>Class VIII</option><option>Class IX</option>
+            <option>Class X</option><option>Class XI</option><option>Class XII</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Any questions or special requirements..."></textarea>
+        </div>
+        <button class="form-submit">Send Enquiry →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Academics</a>
+      <a href="#admission">Admission</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p><strong>Rajasthan Public School</strong> · Jaipur, Rajasthan</p>
+    <p style="margin-top:.5rem;font-size:.75rem">© 2025 Rajasthan Public School. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
